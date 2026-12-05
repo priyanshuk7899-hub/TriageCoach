@@ -1,0 +1,122 @@
+{
+  "id": "html",
+  "name": "HTML",
+  "accent": "#e34f26",
+  "sampleBug": "<section class=\"card\">\n  <h2>My Project\n  <p>Missing closing tags can nest elements unexpectedly.\n</div>",
+  "chapters": [
+    {
+      "id": "html-beg-1",
+      "level": "Beginner",
+      "code": "CH 01",
+      "topic": "Semantic Structure",
+      "title": "Document Skeleton, Semantic Tags & Nesting",
+      "description": "Structure web pages with meaningful landmarks and properly nested tags.",
+      "explanation": "Semantic HTML tags like header, nav, main, section, article, and footer describe purpose rather than just appearance. Tags opened later should close earlier so the DOM tree stays clean.",
+      "syntax": "<main>\n  <section>\n    <h2>Title</h2>\n  </section>\n</main>",
+      "example": "<header class=\"top-bar\">\n  <h1>TriageCoach</h1>\n  <p>Structured learning workspace</p>\n</header>",
+      "useCases": [
+        "Building accessible portfolios, dashboards, and documentation pages",
+        "Giving search engines and screen readers clear content hierarchy"
+      ],
+      "commonMistakes": [
+        "Crossing tags like <b><i>text</b></i> instead of nesting properly",
+        "Using <div> for every single heading or button when semantic tags fit better"
+      ],
+      "mentalModel": "HTML tags are nesting Russian dolls: the inner doll closes before the outer doll.",
+      "quiz": [
+        {
+          "q": "Which tag represents the dominant primary content of a document?",
+          "options": ["<main>", "<aside>", "<hr>"],
+          "answer": 0
+        },
+        {
+          "q": "What is wrong with '<div><p>Hi</div></p>'?",
+          "options": ["Improper tag nesting order", "p cannot be inside div", "div is deprecated"],
+          "answer": 0
+        },
+        {
+          "q": "Which attribute provides alternative text for an image?",
+          "options": ["title", "alt", "src-text"],
+          "answer": 1
+        }
+      ],
+      "practice": "Write a semantic header with an h1 title and a main section containing an article and paragraph."
+    },
+    {
+      "id": "html-int-1",
+      "level": "Intermediate",
+      "code": "CH 02",
+      "topic": "Forms & Controls",
+      "title": "Accessible Labels, Inputs & Button Types",
+      "description": "Connect inputs with labels and control button behavior cleanly.",
+      "explanation": "Pairing a <label for='id'> with a matching <input id='id'> lets users click the label to focus the input. Setting type='button' on UI buttons prevents accidental form submissions.",
+      "syntax": "<label for=\"fieldId\">Label</label>\n<input id=\"fieldId\" type=\"text\" />",
+      "example": "<label for=\"topicInput\">Topic</label>\n<input id=\"topicInput\" type=\"text\" placeholder=\"e.g. Flexbox\" />\n<button type=\"button\">Preview</button>",
+      "useCases": [
+        "Creating search bars, settings panels, and interactive study forms",
+        "Improving keyboard and assistive-technology usability"
+      ],
+      "commonMistakes": [
+        "Omitting type='button' inside a form when a click should only run JS",
+        "Mismatched 'for' and 'id' attributes"
+      ],
+      "mentalModel": "A <label> with 'for' is a direct wire connecting readable text to its exact input switch.",
+      "quiz": [
+        {
+          "q": "How do you link a <label> to an <input id='email'>?",
+          "options": ["<label for='email'>", "<label link='email'>", "<label target='email'>"],
+          "answer": 0
+        },
+        {
+          "q": "Which button type avoids default form-submit behavior?",
+          "options": ["type='button'", "type='reset-all'", "type='submit-now'"],
+          "answer": 0
+        },
+        {
+          "q": "Which input type masks typed characters?",
+          "options": ["type='hidden'", "type='password'", "type='search'"],
+          "answer": 1
+        }
+      ],
+      "practice": "Build a labeled textarea with id='notesInput' and a button with type='button'."
+    },
+    {
+      "id": "html-adv-1",
+      "level": "Advanced",
+      "code": "CH 03",
+      "topic": "ARIA & Linking",
+      "title": "Relative Paths, Live Regions & Keyboard Focus",
+      "description": "Manage asset paths reliably and announce dynamic UI updates accessibly.",
+      "explanation": "Relative paths resolve relative to the HTML file's location. Attributes like role='status' or aria-live='polite' help assistive tools notice dynamic updates without interrupting the user.",
+      "syntax": "<div role=\"status\" aria-live=\"polite\">Status text</div>",
+      "example": "<link rel=\"stylesheet\" href=\"css/style.css\" />\n<script type=\"module\" src=\"js/app.js\"></script>\n<div id=\"liveStatus\" role=\"status\" aria-live=\"polite\">Ready</div>",
+      "useCases": [
+        "Organizing multi-folder web projects cleanly for GitHub",
+        "Announcing dynamic coaching results or timers accessibly"
+      ],
+      "commonMistakes": [
+        "Using Windows backslashes (\\) instead of forward slashes (/) in URLs/paths",
+        "Forgetting type='module' when using ES module import/export in scripts"
+      ],
+      "mentalModel": "Relative paths are directions from where you are standing right now—not from a fixed map.",
+      "quiz": [
+        {
+          "q": "Which attribute is required on a <script> using ES 'import' statements?",
+          "options": ["type='module'", "async='true'", "defer='module'"],
+          "answer": 0
+        },
+        {
+          "q": "Which path separator should web links and stylesheets use?",
+          "options": ["Forward slash '/'", "Backslash '\\'", "Colon ':'"],
+          "answer": 0
+        },
+        {
+          "q": "What does aria-live='polite' indicate?",
+          "options": ["Announce updates when the user is idle", "Disable all styles", "Auto-reload the page"],
+          "answer": 0
+        }
+      ],
+      "practice": "Link a stylesheet at 'css/style.css' and add a polite live region for status messages."
+    }
+  ]
+}

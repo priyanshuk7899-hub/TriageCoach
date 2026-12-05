@@ -1,0 +1,122 @@
+{
+  "id": "python",
+  "name": "Python",
+  "accent": "#3b82f6",
+  "sampleBug": "def get_even_sum(nums):\n    total = 0\n    for i in range(len(nums)):\n        if nums[i] % 2 = 0:\n            total += nums[i]\n    return total\n\nprint(get_even_sum([2, 4, 5]))",
+  "chapters": [
+    {
+      "id": "py-beg-1",
+      "level": "Beginner",
+      "code": "CH 01",
+      "topic": "Variables & Operators",
+      "title": "Variables, Dynamic Typing & Assignment vs Equality",
+      "description": "Learn how Python binds names to values and distinguishes assignment from comparison.",
+      "explanation": "In Python, variables do not require explicit type declarations; a name points to an object in memory. Single '=' assigns a value to a variable, whereas '==' tests whether two values are equal.",
+      "syntax": "variable_name = value\nis_same = (a == b)",
+      "example": "score = 10\nis_perfect = (score == 10)\nprint(type(score), is_perfect)",
+      "useCases": [
+        "Storing user inputs, counters, and configuration flags in scripts",
+        "Validating conditions in authentication or grading logic"
+      ],
+      "commonMistakes": [
+        "Writing 'if x = 5:' instead of 'if x == 5:' causing a SyntaxError",
+        "Assuming a variable's type never changes after reassignment"
+      ],
+      "mentalModel": "Think of a variable as a sticky label attached to an object—not a rigid box.",
+      "quiz": [
+        {
+          "q": "Which operator checks whether two values are equal in Python?",
+          "options": ["=", "==", ":="],
+          "answer": 1
+        },
+        {
+          "q": "What does type(42) return?",
+          "options": ["<class 'int'>", "<class 'str'>", "42"],
+          "answer": 0
+        },
+        {
+          "q": "Why does 'if count = 3:' fail in Python?",
+          "options": ["Missing semicolon", "Assignment '=' cannot be used as a comparison expression", "3 is invalid"],
+          "answer": 1
+        }
+      ],
+      "practice": "Create two variables for price and budget, then print a boolean expression checking if price is less than or equal to budget."
+    },
+    {
+      "id": "py-int-1",
+      "level": "Intermediate",
+      "code": "CH 02",
+      "topic": "Data Structures",
+      "title": "Dictionaries, Frequency Counting & Safe Lookups",
+      "description": "Use key-value mappings for O(1) lookups without triggering KeyError.",
+      "explanation": "Python dictionaries map unique immutable keys to values. Accessing a missing key with dict[key] raises a KeyError, while dict.get(key, default) safely returns a fallback value.",
+      "syntax": "counts = {}\ncounts[key] = counts.get(key, 0) + 1",
+      "example": "tags = ['python', 'css', 'python']\nfreq = {}\nfor t in tags:\n    freq[t] = freq.get(t, 0) + 1\nprint(freq)",
+      "useCases": [
+        "Counting word or event frequencies in analytics pipelines",
+        "Caching computed results by ID to avoid repeated work"
+      ],
+      "commonMistakes": [
+        "Using dict[missing_key] directly without checking 'in' or using .get()",
+        "Using mutable lists as dictionary keys"
+      ],
+      "mentalModel": "A dictionary is an instant index table: give it the exact key label and jump directly to its value.",
+      "quiz": [
+        {
+          "q": "What does {'a': 1}.get('b', 0) return?",
+          "options": ["KeyError", "None", "0"],
+          "answer": 2
+        },
+        {
+          "q": "Which type CANNOT be a Python dictionary key?",
+          "options": ["str", "list", "int"],
+          "answer": 1
+        },
+        {
+          "q": "What is the time complexity of average dictionary key lookup?",
+          "options": ["O(1)", "O(n log n)", "O(n^2)"],
+          "answer": 0
+        }
+      ],
+      "practice": "Given a list of student grades ['A', 'B', 'A', 'C'], build a frequency dictionary using .get()."
+    },
+    {
+      "id": "py-adv-1",
+      "level": "Advanced",
+      "code": "CH 03",
+      "topic": "Generators & Complexity",
+      "title": "List Comprehensions vs Generator Expressions",
+      "description": "Optimize memory usage when processing large data streams lazily.",
+      "explanation": "A list comprehension builds the entire list in memory immediately, while a generator expression yields one item at a time on demand—keeping memory constant even for huge sequences.",
+      "syntax": "squares_list = [x*x for x in range(10)]\nsquares_gen = (x*x for x in range(10))",
+      "example": "total = sum(x * x for x in range(1, 6))\nprint(total)",
+      "useCases": [
+        "Streaming large log files line by line without exhausting RAM",
+        "Chaining data transformations in memory-constrained environments"
+      ],
+      "commonMistakes": [
+        "Trying to index a generator like gen[0] or iterate over it twice",
+        "Building massive temporary lists inside sum([...]) when a generator works"
+      ],
+      "mentalModel": "A list is a full warehouse; a generator is a factory conveyor belt producing one item when asked.",
+      "quiz": [
+        {
+          "q": "Which syntax creates a generator expression?",
+          "options": ["[x for x in nums]", "(x for x in nums)", "{x for x in nums}"],
+          "answer": 1
+        },
+        {
+          "q": "What happens if you iterate over an exhausted generator a second time?",
+          "options": ["It restarts automatically", "It yields nothing", "It raises SyntaxError"],
+          "answer": 1
+        },
+        {
+          "q": "Why use a generator inside sum() for 10 million numbers?",
+          "options": ["Avoids allocating a 10M-item list in memory", "Makes integers strings", "Skips odd numbers"],
+          "answer": 0
+        }
+      ],
+      "practice": "Compute the sum of cubes of even numbers from 1 to 20 using a generator expression inside sum()."
+    }
+  ]
+}

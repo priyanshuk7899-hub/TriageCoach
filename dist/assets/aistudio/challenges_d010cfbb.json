@@ -1,0 +1,120 @@
+{
+  "dailyChallenges": [
+    {
+      "id": "daily-1",
+      "lang": "Python",
+      "title": "Count Even Numbers Without Off-by-One",
+      "prompt": "Given numbers [2, 5, 8, 11, 14], how many even numbers exist, and why should you check 'n % 2 == 0'?",
+      "hint": "Check each number against modulo 2 equality.",
+      "expectedKeyword": "3"
+    },
+    {
+      "id": "daily-2",
+      "lang": "JavaScript",
+      "title": "Strict vs Loose Comparison Check",
+      "prompt": "What boolean does '10 === \"10\"' produce, and why is strict equality safer in conditions?",
+      "hint": "Compare both value and data type.",
+      "expectedKeyword": "false"
+    },
+    {
+      "id": "daily-3",
+      "lang": "C/C++",
+      "title": "Array Index Boundary Audit",
+      "prompt": "An array has 6 elements. What is the valid index range from start to end?",
+      "hint": "Indices start at 0, not 1.",
+      "expectedKeyword": "0 to 5"
+    }
+  ],
+  "bugArena": [
+    {
+      "id": "bug-1",
+      "lang": "JavaScript",
+      "code": "let count = 0;\nif (count = 5) {\n  console.log(\"Matched 5\");\n}",
+      "options": [
+        "Assignment '=' is used inside 'if' instead of comparison '==='",
+        "console.log cannot be inside an if block",
+        "count must be declared with var"
+      ],
+      "answer": 0,
+      "explanation": "Single '=' assigns 5 to count and evaluates to truthy 5 instead of comparing count with 5."
+    },
+    {
+      "id": "bug-2",
+      "lang": "Java",
+      "code": "int[] scores = {10, 20, 30};\nfor (int i = 0; i <= scores.length; i++) {\n  System.out.println(scores[i]);\n}",
+      "options": [
+        "Loop uses '<=' instead of '<', causing out-of-bounds access on index 3",
+        "scores.length is invalid for int arrays",
+        "System.out.println requires two arguments"
+      ],
+      "answer": 0,
+      "explanation": "Valid indices are 0, 1, and 2; '<=' reaches index 3 and throws ArrayIndexOutOfBoundsException."
+    },
+    {
+      "id": "bug-3",
+      "lang": "Python",
+      "code": "def add_item(val, bucket=[]):\n    bucket.append(val)\n    return bucket",
+      "options": [
+        "Mutable default list [] persists across calls",
+        "def requires parentheses around bucket",
+        "append() returns None instead of mutating"
+      ],
+      "answer": 0,
+      "explanation": "Default arguments are evaluated once at function definition, so a mutable list is shared across calls."
+    }
+  ],
+  "outputPredictor": [
+    {
+      "id": "pred-1",
+      "lang": "Python",
+      "code": "x = 4\nx += 3\nx *= 2\nprint(x)",
+      "options": ["14", "10", "24"],
+      "answer": 0,
+      "explanation": "4 + 3 = 7, then 7 * 2 = 14."
+    },
+    {
+      "id": "pred-2",
+      "lang": "JavaScript",
+      "code": "const nums = [1, 2, 3];\nconsole.log(nums.length);",
+      "options": ["3", "2", "undefined"],
+      "answer": 0,
+      "explanation": "There are 3 elements in the array, so length is 3."
+    },
+    {
+      "id": "pred-3",
+      "lang": "HTML/CSS",
+      "code": "/* box-sizing: border-box; width: 200px; padding: 20px; */",
+      "options": ["Total box width stays 200px", "Total box width becomes 240px", "Padding is ignored"],
+      "answer": 0,
+      "explanation": "With border-box, padding is included inside the 200px width."
+    }
+  ],
+  "flashcards": [
+    { "id": "fc-1", "lang": "Python", "front": "What does list.get('k', 0) do on a dict?", "back": "Safely returns 0 if 'k' is missing instead of raising KeyError." },
+    { "id": "fc-2", "lang": "Java", "front": "Why do Strings behave immutably in Java?", "back": "String values cannot be modified in place; operations return new String instances." },
+    { "id": "fc-3", "lang": "CSS", "front": "What is the main benefit of box-sizing: border-box?", "back": "Keeps padding and border inside declared width/height to prevent layout overflow." },
+    { "id": "fc-4", "lang": "JavaScript", "front": "Difference between '==' and '==='?", "back": "'===' checks both value and type without implicit coercion." },
+    { "id": "fc-5", "lang": "C/C++", "front": "What is undefined behavior in C/C++?", "back": "Violating language rules (like out-of-bounds access) with no guaranteed runtime behavior." },
+    { "id": "fc-6", "lang": "HTML", "front": "Why use semantic elements like <main> and <section>?", "back": "Improves structure, accessibility, and readability over generic <div> soup." }
+  ],
+  "interviewPrep": [
+    {
+      "id": "int-1",
+      "lang": "Python",
+      "question": "Why are mutable default arguments like 'def f(a=[])' risky in Python?",
+      "guide": "Explain that default values are evaluated once when the function is defined, not on every call."
+    },
+    {
+      "id": "int-2",
+      "lang": "JavaScript",
+      "question": "How do 'const', 'let', and '===' help prevent common bugs?",
+      "guide": "Mention block scoping, preventing accidental rebinding on const, and avoiding type coercion surprises with '==='."
+    },
+    {
+      "id": "int-3",
+      "lang": "CSS",
+      "question": "When would you choose CSS Grid over Flexbox?",
+      "guide": "Use Flexbox for 1D alignment (row or column) and CSS Grid for 2D layouts involving both rows and columns."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "TriageCoach 2.0",
+  "description": "Immersive 3D multi-language anti-spoonfeed programming coach, interactive handbook, coding arenas, execution visualizer, and study toolkit.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

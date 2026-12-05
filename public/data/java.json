@@ -1,0 +1,122 @@
+{
+  "id": "java",
+  "name": "Java",
+  "accent": "#f97316",
+  "sampleBug": "public class Main {\n    public static void main(String[] args) {\n        int[] arr = {10, 20, 30};\n        for (int i = 0; i <= arr.length; i++) {\n            System.out.println(arr[i]);\n        }\n    }\n}",
+  "chapters": [
+    {
+      "id": "java-beg-1",
+      "level": "Beginner",
+      "code": "CH 01",
+      "topic": "Types & Methods",
+      "title": "Static Types, Method Signatures & Return Values",
+      "description": "Understand strongly typed variables, method parameters, and return statements in Java.",
+      "explanation": "Java checks data types at compile time. Every method declares its parameter types and return type (or void if it returns nothing), helping catch type mismatches before execution.",
+      "syntax": "static returnType methodName(paramType param) {\n    return value;\n}",
+      "example": "public class Main {\n    static int square(int n) {\n        return n * n;\n    }\n    public static void main(String[] args) {\n        System.out.println(square(5));\n    }\n}",
+      "useCases": [
+        "Building structured backend services and enterprise applications",
+        "Writing reusable utility methods with strict input/output contracts"
+      ],
+      "commonMistakes": [
+        "Forgetting a return statement on a non-void method",
+        "Passing a double or String where an int is expected without conversion"
+      ],
+      "mentalModel": "A Java method signature is a strict contract: show the exact ID card at the door, and deliver the promised item back.",
+      "quiz": [
+        {
+          "q": "What keyword indicates a method does not return a value?",
+          "options": ["null", "void", "empty"],
+          "answer": 1
+        },
+        {
+          "q": "When does Java primarily check static type compatibility?",
+          "options": ["At compile time", "Only on mobile devices", "Never"],
+          "answer": 0
+        },
+        {
+          "q": "What happens if a method declares 'int' return type but returns nothing?",
+          "options": ["Compile error", "Returns 0 automatically", "Ignores the method"],
+          "answer": 0
+        }
+      ],
+      "practice": "Write a static method maxOfTwo(int a, int b) that returns the larger integer and print the result for 14 and 29."
+    },
+    {
+      "id": "java-int-1",
+      "level": "Intermediate",
+      "code": "CH 02",
+      "topic": "Arrays & Loops",
+      "title": "Zero-Based Indexing & Array Bounds Safety",
+      "description": "Avoid ArrayIndexOutOfBoundsException by tracing array lengths and loop limits.",
+      "explanation": "Java arrays have fixed length once created, with valid indices from 0 to arr.length - 1. Using '<=' with arr.length attempts to read one slot beyond the array.",
+      "syntax": "for (int i = 0; i < arr.length; i++) {\n    // access arr[i]\n}",
+      "example": "int[] marks = {75, 82, 90};\nint sum = 0;\nfor (int i = 0; i < marks.length; i++) {\n    sum += marks[i];\n}\nSystem.out.println(sum);",
+      "useCases": [
+        "Computing totals, averages, or search passes over fixed-size buffers",
+        "Iterating through command-line arguments or parsed records"
+      ],
+      "commonMistakes": [
+        "Using i <= arr.length in a forward loop",
+        "Accessing an uninitialized array reference (causing NullPointerException)"
+      ],
+      "mentalModel": "Five seats numbered 0, 1, 2, 3, 4 means seat #5 does not exist in the row.",
+      "quiz": [
+        {
+          "q": "For 'int[] a = new int[4];', what is the last valid index?",
+          "options": ["4", "3", "5"],
+          "answer": 1
+        },
+        {
+          "q": "Which loop condition safely visits every element of 'nums'?",
+          "options": ["i <= nums.length", "i < nums.length", "i < nums.length - 1"],
+          "answer": 1
+        },
+        {
+          "q": "Which exception occurs when reading index -1 or index length?",
+          "options": ["ArrayIndexOutOfBoundsException", "NumberFormatException", "ClassCastException"],
+          "answer": 0
+        }
+      ],
+      "practice": "Create an int array of 4 numbers and count how many elements are strictly greater than 50."
+    },
+    {
+      "id": "java-adv-1",
+      "level": "Advanced",
+      "code": "CH 03",
+      "topic": "Collections & Immutability",
+      "title": "ArrayList vs Arrays & String Immutability",
+      "description": "Understand dynamic resizing with ArrayList and why Strings cannot be mutated in place.",
+      "explanation": "Unlike fixed-size arrays, ArrayList grows dynamically as elements are added. Strings in Java are immutable—operations like trim() or replace() return a new String rather than mutating the original.",
+      "syntax": "List<String> items = new ArrayList<>();\nitems.add(\"value\");",
+      "example": "String raw = \"  hello  \";\nString clean = raw.trim();\nSystem.out.println(raw.length() + \" -> \" + clean.length());",
+      "useCases": [
+        "Maintaining dynamic lists of tasks, students, or API items",
+        "Sanitizing text safely without mutating shared string references"
+      ],
+      "commonMistakes": [
+        "Calling s.trim() and ignoring its return value while expecting 's' to change",
+        "Modifying a list while iterating over it directly without an iterator/index care"
+      ],
+      "mentalModel": "A String in Java is engraved in stone—editing it carves a new stone instead of changing the old one.",
+      "quiz": [
+        {
+          "q": "What does 'String s = \"abc\"; s.toUpperCase();' do to 's'?",
+          "options": ["Mutates 's' to \"ABC\"", "Leaves 's' as \"abc\" and returns a new String", "Throws an error"],
+          "answer": 1
+        },
+        {
+          "q": "Which collection resizes dynamically as elements are added?",
+          "options": ["ArrayList", "Fixed array int[]", "char primitive"],
+          "answer": 0
+        },
+        {
+          "q": "Which method adds an element to an ArrayList?",
+          "options": ["push()", "add()", "append()"],
+          "answer": 1
+        }
+      ],
+      "practice": "Create an ArrayList<Integer>, add three numbers, and print its size and first element."
+    }
+  ]
+}

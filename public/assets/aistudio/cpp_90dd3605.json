@@ -1,0 +1,122 @@
+{
+  "id": "cpp",
+  "name": "C/C++",
+  "accent": "#6366f1",
+  "sampleBug": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int arr[3] = {5, 10, 15};\n    for (int i = 0; i <= 3; i++) {\n        cout << arr[i] << \" \";\n    }\n    return 0;\n}",
+  "chapters": [
+    {
+      "id": "cpp-beg-1",
+      "level": "Beginner",
+      "code": "CH 01",
+      "topic": "Compilation & I/O",
+      "title": "Headers, int main() & Standard Streams",
+      "description": "Understand C/C++ program structure, compilation, and input/output streams.",
+      "explanation": "C/C++ source files are compiled into machine code before running. Including <iostream> provides std::cout and std::cin, and execution begins at int main().",
+      "syntax": "#include <iostream>\nint main() {\n    return 0;\n}",
+      "example": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int x = 12;\n    cout << \"Value: \" << x << \"\\n\";\n    return 0;\n}",
+      "useCases": [
+        "Competitive programming, systems tools, and performance-critical modules",
+        "Learning memory layout and deterministic execution"
+      ],
+      "commonMistakes": [
+        "Missing semicolons at the end of statements",
+        "Using stream operators without including the proper header"
+      ],
+      "mentalModel": "Compilation is translating a blueprint into native instructions before the machine starts building.",
+      "quiz": [
+        {
+          "q": "Which function serves as the standard starting point of a C++ program?",
+          "options": ["main()", "start_app()", "run_cpp()"],
+          "answer": 0
+        },
+        {
+          "q": "Which header provides standard console input/output streams in C++?",
+          "options": ["<iostream>", "<math-table>", "<json>"],
+          "answer": 0
+        },
+        {
+          "q": "What typically ends simple statements in C++?",
+          "options": ["Semicolon ';'", "Colon ':'", "Tilde '~'"],
+          "answer": 0
+        }
+      ],
+      "practice": "Write a small C++ main function that stores two integers and prints their sum with a newline."
+    },
+    {
+      "id": "cpp-int-1",
+      "level": "Intermediate",
+      "code": "CH 02",
+      "topic": "Arrays & Bounds",
+      "title": "Fixed Arrays, Loop Limits & Undefined Behavior",
+      "description": "Prevent out-of-bounds indexing and understand why undefined behavior is dangerous.",
+      "explanation": "An array of size N has valid indices 0 to N - 1. Reading or writing index N in C++ triggers undefined behavior—meaning it may appear to work once and fail unpredictably later.",
+      "syntax": "for (int i = 0; i < n; i++) {\n    // safe index 0..n-1\n}",
+      "example": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int a[3] = {2, 4, 6};\n    for (int i = 0; i < 3; i++) cout << a[i] << \" \";\n    return 0;\n}",
+      "useCases": [
+        "Working with fixed buffers, matrices, and array algorithms",
+        "Debugging subtle memory or index bugs in loops"
+      ],
+      "commonMistakes": [
+        "Using i <= n instead of i < n on an array of size n",
+        "Relying on undefined behavior because a test happened to pass once"
+      ],
+      "mentalModel": "Undefined behavior is walking onto thin ice: even if one step holds, the rules are broken.",
+      "quiz": [
+        {
+          "q": "For 'int arr[5];', which index is out of bounds?",
+          "options": ["5", "0", "4"],
+          "answer": 0
+        },
+        {
+          "q": "Why is undefined behavior tricky to debug?",
+          "options": ["Behavior is unspecified and can vary across runs/compilers", "It always prints 'UB'", "It pauses execution"],
+          "answer": 0
+        },
+        {
+          "q": "Which loop bound is safe for size 'n' starting at 0?",
+          "options": ["i < n", "i <= n", "i <= n + 1"],
+          "answer": 0
+        }
+      ],
+      "practice": "Write a loop over a 4-element array printing only even numbers."
+    },
+    {
+      "id": "cpp-adv-1",
+      "level": "Advanced",
+      "code": "CH 03",
+      "topic": "Vectors & Pass-by-Reference",
+      "title": "std::vector, References (&) & Avoiding Copies",
+      "description": "Use dynamic vectors and references to write clean, efficient C++ functions.",
+      "explanation": "std::vector manages dynamic memory safely in C++. Passing large structures or vectors by const reference (const vector<int>&) avoids unnecessary copying while protecting data from accidental modification.",
+      "syntax": "int totalSum(const vector<int>& v) { ... }",
+      "example": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint sumVec(const vector<int>& v) {\n    int s = 0;\n    for (int x : v) s += x;\n    return s;\n}\n\nint main() {\n    vector<int> nums = {3, 7, 10};\n    cout << sumVec(nums) << \"\\n\";\n}",
+      "useCases": [
+        "Handling variable-sized lists cleanly in C++ without raw manual resizing",
+        "Writing fast helper functions that read collections without copying"
+      ],
+      "commonMistakes": [
+        "Using an unsigned size_t loop variable when subtracting 1 on an empty vector (underflow)",
+        "Copying large vectors by value in tight loops unnecessarily"
+      ],
+      "mentalModel": "Passing by const reference is like pointing to the book on the table instead of photocopying every page.",
+      "quiz": [
+        {
+          "q": "What does 'const vector<int>& v' achieve in a function parameter?",
+          "options": ["Avoids copying and prevents accidental mutation", "Deletes the vector", "Converts ints to strings"],
+          "answer": 0
+        },
+        {
+          "q": "Which header is needed for std::vector?",
+          "options": ["<vector>", "<stream>", "<regex>"],
+          "answer": 0
+        },
+        {
+          "q": "What happens if 'size_t i = 0; i--;' runs on an unsigned type?",
+          "options": ["Wraps around to a huge positive value", "Becomes -1 safely", "Stops the loop"],
+          "answer": 0
+        }
+      ],
+      "practice": "Create a vector<int> with 3 numbers and compute its sum using a range-based for loop."
+    }
+  ]
+}

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TriageCoach 2.0 — Interactive Handbook & No-Spoonfeed Mentor</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-theme="python">
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+  <div class="scan-sheen" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top Glass Header -->
+    <header class="glass-header anim-enter">
+      <div class="brand-wrap">
+        <div class="brand-title-row">
+          <h1>TriageCoach 2.0</h1>
+          <span class="badge-anti-spoonfeed">Anti-Spoonfeed Active</span>
+          <span id="activeThemePill" class="theme-indicator">Theme: Python</span>
+          <span id="xpLevelBadge" class="xp-badge">Lv.1 • 0 XP</span>
+        </div>
+        <p class="subtitle">Multi-language no-spoonfeed coach, interactive handbook, arenas & progress tracker.</p>
+      </div>
+
+      <div class="header-controls">
+        <input
+          id="apiKeyInput"
+          type="password"
+          class="api-input"
+          placeholder="Gemini API Key (optional for live mode)"
+          aria-label="Gemini API Key"
+        />
+        <button id="trySampleBtn" type="button" class="btn btn-secondary">
+          Try Sample
+        </button>
+      </div>
+    </header>
+
+    <!-- Language Logo Theme Switcher Bar -->
+    <section class="glass-panel switcher-bar anim-enter" aria-label="Language Theme Switcher">
+      <div class="switcher-head">
+        <span class="section-label">Click Any Language Logo to Shift Entire Page Theme</span>
+        <span class="switcher-hint">Syncs Coach + Handbook + Path</span>
+      </div>
+      <div id="langThemeBar" class="lang-logo-grid" role="tablist"></div>
+    </section>
+
+    <!-- Primary Platform Navigation & Search -->
+    <nav class="glass-panel nav-bar anim-enter" aria-label="Platform Sections">
+      <div class="nav-tabs" role="tablist">
+        <button type="button" class="nav-tab active" data-view="coach" role="tab">Coach & Book</button>
+        <button type="button" class="nav-tab" data-view="dashboard" role="tab">Dashboard</button>
+        <button type="button" class="nav-tab" data-view="arenas" role="tab">Challenges & Arenas</button>
+        <button type="button" class="nav-tab" data-view="visualizer" role="tab">Visualizer & Lab</button>
+        <button type="button" class="nav-tab" data-view="study-tools" role="tab">Flashcards & Tools</button>
+      </div>
+      <input
+        id="globalSearchInput"
+        type="search"
+        class="search-input"
+        placeholder="Search topics, chapters, challenges..."
+        aria-label="Search topics and challenges"
+      />
+    </nav>
+
+    <div id="searchResultsBox" class="glass-panel search-results hidden" aria-live="polite"></div>
+
+    <!-- VIEW 1: COACH & FUNDAMENTALS BOOK (PRESERVED CORE + FULL HANDBOOK) -->
+    <section id="view-coach" class="view-section active">
+      <main class="workspace-grid">
+        <!-- Left Column: Triage & Input -->
+        <section class="glass-panel input-panel" aria-label="Doubt and Code Input">
+          <div class="block-group">
+            <label class="section-label">1. Select Triage / Coaching Mode</label>
+            <div class="mode-pills-4" role="tablist" aria-label="Triage Modes">
+              <button type="button" class="mode-pill active" data-mode="bug" role="tab">Bug / Logic</button>
+              <button type="button" class="mode-pill" data-mode="concept" role="tab">Concept</button>
+              <button type="button" class="mode-pill" data-mode="step" role="tab">Next Step</button>
+              <button type="button" class="mode-pill" data-mode="socratic" role="tab">Socratic Tutor</button>
+            </div>
+          </div>
+
+          <div class="block-group">
+            <label for="doubtInput" class="section-label">
+              2. Paste Code, Error Log, or Doubt (Python, Java, HTML, CSS, JS, C/C++)
+            </label>
+            <textarea
+              id="doubtInput"
+              class="code-textarea"
+              rows="10"
+              placeholder="Paste code or error from Python, Java, HTML, CSS, JavaScript, or C/C++—or ask a question..."
+            ></textarea>
+          </div>
+
+          <div class="action-row">
+            <button id="analyzeBtn" type="button" class="btn btn-primary">
+              Analyze & Coach
+            </button>
+            <button id="clearBtn" type="button" class="btn btn-ghost">
+              Clear
+            </button>
+          </div>
+
+          <div class="mirror-strip" aria-hidden="true">
+            <span>THINK FIRST • NO DIRECT FIXES • DYNAMIC THEME ENGINE</span>
+          </div>
+        </section>
+
+        <!-- Right Column: Structured Coaching Cards -->
+        <section class="glass-panel output-panel" aria-label="Coaching Output">
+          <div class="output-top">
+            <div>
+              <span class="section-label">3. Guided Coaching Breakdown</span>
+              <h2 id="activeModeHeading" class="mode-heading">Mode: Bug / Logic (No-Spoonfeed)</h2>
+            </div>
+            <span id="statusBadge" class="status-pill">Ready</span>
+          </div>
+
+          <div id="guardNotice" class="guard-notice" role="status">
+            <strong>Rule:</strong> Fixed code blocks & ready-made answers are intentionally blocked so you learn the debugging logic yourself.
+          </div>
+
+          <div class="cards-stack">
+            <article class="coach-card">
+              <div class="card-tag">01 • Symptom / Error Decoder</div>
+              <p id="cardOneText" class="card-body">
+                Click <strong>"Try Sample"</strong> or paste any code/error/doubt on the left and press <strong>"Analyze & Coach"</strong>.
+              </p>
+            </article>
+
+            <article class="coach-card">
+              <div class="card-tag">02 • Root Logic Suspect</div>
+              <p id="cardTwoText" class="card-body">
+                Identifies which condition, assumption, or concept area needs inspection without handing over the solution.
+              </p>
+            </article>
+
+            <article class="coach-card">
+              <div class="card-tag">03 • Your Next Self-Test</div>
+              <p id="cardThreeText" class="card-body">
+                Gives one small verification check or 10-minute action step you can run on your own.
+              </p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <!-- Interactive Fundamentals Handbook -->
+      <section id="fundamentals-book" class="glass-panel book-section" aria-label="Interactive Fundamentals Book">
+        <div class="book-topbar">
+          <div>
+            <span class="section-label">4. Interactive Fundamentals Book</span>
+            <h2 id="bookChapterTitle" class="book-main-title">Python Handbook — Chapters & Examples</h2>
+            <p class="subtitle">Filter by level, read complete chapters, take the 3-question check, and track completion.</p>
+          </div>
+          <div class="book-controls-right">
+            <div class="level-filters" id="levelFilters">
+              <button type="button" class="level-pill active" data-level="All">All Levels</button>
+              <button type="button" class="level-pill" data-level="Beginner">Beginner</button>
+              <button type="button" class="level-pill" data-level="Intermediate">Intermediate</button>
+              <button type="button" class="level-pill" data-level="Advanced">Advanced</button>
+            </div>
+            <div id="bookActiveBadge" class="book-lang-badge"></div>
+          </div>
+        </div>
+
+        <div class="book-layout">
+          <aside class="chapter-list" id="chapterList" aria-label="Book Chapters"></aside>
+
+          <article class="book-reader" id="bookReader" aria-live="polite">
+            <div class="reader-header">
+              <div>
+                <span id="readerChapterTag" class="reader-tag">CHAPTER 01</span>
+                <h3 id="readerTopicTitle" class="reader-title">Variables, Types & Assignment</h3>
+                <p id="readerDescription" class="muted-small"></p>
+              </div>
+              <div class="reader-actions">
+                <button id="bookmarkChapterBtn" type="button" class="btn btn-ghost small-btn">Bookmark</button>
+                <button id="completeChapterBtn" type="button" class="btn btn-secondary small-btn">Mark Completed</button>
+                <button id="coachChapterBtn" type="button" class="btn btn-primary small-btn">Coach Topic</button>
+              </div>
+            </div>
+
+            <p id="readerExplanation" class="reader-text"></p>
+
+            <div class="two-mini-grid">
+              <div class="example-box">
+                <div class="example-label">Syntax Pattern</div>
+                <pre id="readerSyntax" class="example-code"></pre>
+              </div>
+              <div class="example-box">
+                <div class="example-label">Code Example</div>
+                <pre id="readerExample" class="example-code"></pre>
+              </div>
+            </div>
+
+            <div class="two-mini-grid">
+              <div class="info-mini-card">
+                <h4>Real-World Use Cases</h4>
+                <ul id="readerUseCases" class="bullet-list"></ul>
+              </div>
+              <div class="info-mini-card">
+                <h4>Common Mistakes</h4>
+                <ul id="readerMistakes" class="bullet-list"></ul>
+              </div>
+            </div>
+
+            <div class="takeaway-box">
+              <strong>Key Mental Model:</strong> <span id="readerTakeaway"></span>
+            </div>
+
+            <div class="practice-box">
+              <strong>Practice Exercise:</strong> <span id="readerPractice"></span>
+            </div>
+
+            <!-- 3 Self-Assessment Questions -->
+            <div class="quiz-box" id="chapterQuizBox">
+              <div class="quiz-head">
+                <h4>Self-Assessment Check (3 Questions)</h4>
+                <span id="quizScoreBadge" class="status-pill">Score: 0/3</span>
+              </div>
+              <div id="quizQuestionsContainer"></div>
+              <button id="submitQuizBtn" type="button" class="btn btn-secondary small-btn">Check Answers</button>
+            </div>
+
+            <div class="chapter-nav-footer">
+              <button id="prevChapterBtn" type="button" class="btn btn-ghost">← Previous Chapter</button>
+              <button id="nextChapterBtn" type="button" class="btn btn-ghost">Next Chapter →</button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <!-- VIEW 2: STUDENT DASHBOARD & SMART LEARNING PATH -->
+    <section id="view-dashboard" class="view-section">
+      <div class="glass-panel">
+        <span class="section-label">Student Learning Dashboard</span>
+        <h2 class="section-heading">Your Progress, Streak & Smart Path</h2>
+        <div class="stats-grid" id="dashboardStatsGrid"></div>
+
+        <div class="dash-split">
+          <div class="info-mini-card">
+            <h3>Smart Learning Path (Recommended Next)</h3>
+            <div id="smartPathList" class="stack-list"></div>
+          </div>
+          <div class="info-mini-card">
+            <h3>Weak Topics, Bookmarks & Achievements</h3>
+            <p class="muted-small"><strong>Weak Topics to Revise:</strong> <span id="weakTopicsText">None yet—keep practicing!</span></p>
+            <p class="muted-small"><strong>Bookmarked Chapters:</strong> <span id="bookmarksText">0 saved</span></p>
+            <div id="achievementsGrid" class="badge-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: DAILY CHALLENGES, BUG ARENA & OUTPUT PREDICTOR -->
+    <section id="view-arenas" class="view-section">
+      <div class="glass-panel">
+        <span class="section-label">Interactive Practice Arenas</span>
+        <h2 class="section-heading">Daily Challenges, Bug Arena & Output Predictor</h2>
+
+        <div class="arena-grid">
+          <article class="info-mini-card">
+            <h3>Daily Coding Challenge</h3>
+            <div id="dailyChallengeBox"></div>
+          </article>
+
+          <article class="info-mini-card">
+            <h3>Find the Bug Arena</h3>
+            <div id="bugArenaBox"></div>
+          </article>
+
+          <article class="info-mini-card">
+            <h3>Code Output Predictor</h3>
+            <div id="outputPredictorBox"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: INTERACTIVE CODE EXECUTION VISUALIZER -->
+    <section id="view-visualizer" class="view-section">
+      <div class="glass-panel">
+        <span class="section-label">Step-by-Step Execution Visualizer</span>
+        <h2 class="section-heading">Trace Loop & Variable State Safely</h2>
+        <p class="subtitle">Step through a controlled loop trace to see how variables evolve without risky arbitrary execution.</p>
+
+        <div class="vis-controls">
+          <label class="muted-small">
+            Loop Limit (N, 1–10):
+            <input id="visLimitInput" type="number" min="1" max="10" value="5" class="mini-num-input" />
+          </label>
+          <button id="visStepBtn" type="button" class="btn btn-primary small-btn">Step Forward</button>
+          <button id="visResetBtn" type="button" class="btn btn-ghost small-btn">Reset Trace</button>
+        </div>
+
+        <div class="two-mini-grid">
+          <div class="example-box">
+            <div class="example-label">Traced Algorithm (Even Sum)</div>
+            <pre id="visCodePreview" class="example-code"></pre>
+          </div>
+          <div class="info-mini-card">
+            <h4>Live Variable State</h4>
+            <p id="visStepInfo" class="card-body">Step 0: Initialized total = 0, step = 0.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: FLASHCARDS, INTERVIEW PREP, NOTEBOOK & POMODORO -->
+    <section id="view-study-tools" class="view-section">
+      <div class="glass-panel">
+        <span class="section-label">Revision & Focus Toolkit</span>
+        <h2 class="section-heading">Flashcards, Interview Prep, Notebook & Pomodoro</h2>
+
+        <div class="two-mini-grid">
+          <article class="info-mini-card">
+            <h3>Flashcards & Revision</h3>
+            <div id="flashcardBox"></div>
+            <div class="action-row">
+              <button id="flipCardBtn" type="button" class="btn btn-secondary small-btn">Flip Card</button>
+              <button id="nextCardBtn" type="button" class="btn btn-ghost small-btn">Next Card</button>
+            </div>
+          </article>
+
+          <article class="info-mini-card">
+            <h3>Pomodoro Focus Timer (25m)</h3>
+            <div id="pomodoroDisplay" class="timer-display">25:00</div>
+            <p class="muted-small">Completing a focus block logs study time and awards +15 XP.</p>
+            <div class="action-row">
+              <button id="startTimerBtn" type="button" class="btn btn-primary small-btn">Start</button>
+              <button id="pauseTimerBtn" type="button" class="btn btn-ghost small-btn">Pause</button>
+              <button id="resetTimerBtn" type="button" class="btn btn-ghost small-btn">Reset</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="two-mini-grid" style="margin-top: 16px;">
+          <article class="info-mini-card">
+            <h3>Interview Preparation</h3>
+            <div id="interviewBox"></div>
+          </article>
+
+          <article class="info-mini-card">
+            <h3>Personal Coding Notebook</h3>
+            <textarea
+              id="personalNotebook"
+              class="code-textarea"
+              rows="6"
+              placeholder="Write your own notes, bug observations, or revision points..."
+            ></textarea>
+            <button id="saveNotebookBtn" type="button" class="btn btn-secondary small-btn" style="margin-top: 10px;">
+              Save Note
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

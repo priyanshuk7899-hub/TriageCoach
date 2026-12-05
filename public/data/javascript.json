@@ -1,0 +1,122 @@
+{
+  "id": "javascript",
+  "name": "JavaScript",
+  "accent": "#eab308",
+  "sampleBug": "function sumEven(n) {\n  let total = 0;\n  for (let i = 1; i <= n; i++) {\n    if (i % 2 = 0) {\n      total += i;\n    }\n  }\n  return total;\n}",
+  "chapters": [
+    {
+      "id": "js-beg-1",
+      "level": "Beginner",
+      "code": "CH 01",
+      "topic": "Variables & Equality",
+      "title": "const, let, Scope & Strict Equality (===)",
+      "description": "Write predictable JavaScript using block-scoped declarations and strict equality.",
+      "explanation": "Use const when a binding is not reassigned and let when it updates. Prefer '===' over '==' so values are compared without surprising type coercion.",
+      "syntax": "const limit = 10;\nlet count = 0;",
+      "example": "const target = 3;\nlet tries = 0;\ntries += 1;\nconsole.log(tries === target);",
+      "useCases": [
+        "Tracking UI mode state, counters, and validated inputs",
+        "Preventing subtle type-coercion bugs in conditional checks"
+      ],
+      "commonMistakes": [
+        "Writing '=' inside an if condition instead of '==='",
+        "Reassigning a const variable directly"
+      ],
+      "mentalModel": "'===' asks 'same value AND same type'—no sneaky type conversion behind your back.",
+      "quiz": [
+        {
+          "q": "Which declaration prevents reassigning the variable identifier?",
+          "options": ["const", "var-lock", "static"],
+          "answer": 0
+        },
+        {
+          "q": "What does '0 === \"0\"' evaluate to?",
+          "options": ["false", "true", "SyntaxError"],
+          "answer": 0
+        },
+        {
+          "q": "What is wrong with 'if (x = 0)'?",
+          "options": ["Assigns 0 instead of comparing", "Missing semicolon", "x must be an array"],
+          "answer": 0
+        }
+      ],
+      "practice": "Declare a const passingScore = 40 and a let studentScore = 45, then log whether studentScore >= passingScore."
+    },
+    {
+      "id": "js-int-1",
+      "level": "Intermediate",
+      "code": "CH 02",
+      "topic": "DOM & Events",
+      "title": "DOM Selection, Event Listeners & State Rendering",
+      "description": "Connect user actions like clicks and inputs to clean state and UI updates.",
+      "explanation": "Select DOM elements via querySelector or getElementById, update state variables on events, and render clean textContent/classes rather than sprinkling scattered DOM hacks.",
+      "syntax": "el.addEventListener(\"click\", () => {\n  // update state & UI\n});",
+      "example": "let count = 0;\nconst label = document.createElement(\"p\");\nlabel.textContent = `Clicks: ${count}`;",
+      "useCases": [
+        "Switching tabs, filtering study notes, and updating live status badges",
+        "Handling button clicks, form inputs, and keyboard shortcuts"
+      ],
+      "commonMistakes": [
+        "Using innerHTML with untrusted text when textContent is safer and faster",
+        "Attaching listeners before elements exist in the DOM"
+      ],
+      "mentalModel": "State is the source of truth; the DOM is just a mirror reflecting that state.",
+      "quiz": [
+        {
+          "q": "Which property safely sets plain text without parsing HTML tags?",
+          "options": ["textContent", "innerHTML", "outerText-html"],
+          "answer": 0
+        },
+        {
+          "q": "Which method registers a click handler on a DOM element?",
+          "options": ["addEventListener('click', fn)", "onClickBind(fn)", "listenClick(fn)"],
+          "answer": 0
+        },
+        {
+          "q": "Why keep state separate from DOM strings?",
+          "options": ["Makes UI updates predictable and easier to debug", "Speeds up CPU clock", "Removes need for functions"],
+          "answer": 0
+        }
+      ],
+      "practice": "Write a small helper function that updates a status element's textContent with the current mode name."
+    },
+    {
+      "id": "js-adv-1",
+      "level": "Advanced",
+      "code": "CH 03",
+      "topic": "Async & Resilience",
+      "title": "async/await, try/catch & Schema Validation",
+      "description": "Handle network requests, JSON parsing, and failures without breaking the app.",
+      "explanation": "Network calls and JSON.parse can fail unexpectedly. Wrapping async calls in try/catch and validating expected fields ensures your app falls back cleanly instead of throwing uncaught errors.",
+      "syntax": "try {\n  // await fetch & parse\n} catch (err) {\n  // fallback\n}",
+      "example": "function parseCoachPayload(raw) {\n  const obj = JSON.parse(raw);\n  if (!obj || typeof obj.one !== \"string\") {\n    throw new Error(\"Invalid shape\");\n  }\n  return obj;\n}",
+      "useCases": [
+        "Calling external APIs safely during live demos with unreliable networks",
+        "Validating structured JSON responses before rendering into UI cards"
+      ],
+      "commonMistakes": [
+        "Assuming JSON.parse always returns the exact keys your UI expects",
+        "Swallowing errors silently without updating UI status"
+      ],
+      "mentalModel": "Trust external data only after checking its shape—always keep a working safety net.",
+      "quiz": [
+        {
+          "q": "What happens if JSON.parse receives invalid JSON inside a try block?",
+          "options": ["Control jumps to the catch block", "The browser crashes", "It returns undefined silently"],
+          "answer": 0
+        },
+        {
+          "q": "Why validate parsed JSON keys before rendering?",
+          "options": ["Prevents missing/undefined fields from breaking UI", "Encrypts the network", "Compresses CSS"],
+          "answer": 0
+        },
+        {
+          "q": "What does an 'async' function always return?",
+          "options": ["A Promise", "A CSS stylesheet", "An HTML form"],
+          "answer": 0
+        }
+      ],
+      "practice": "Write a safe parser helper that returns null inside catch if given malformed JSON."
+    }
+  ]
+}

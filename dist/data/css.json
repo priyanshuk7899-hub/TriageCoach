@@ -1,0 +1,122 @@
+{
+  "id": "css",
+  "name": "CSS",
+  "accent": "#38bdf8",
+  "sampleBug": ".box {\n  width: 100%;\n  padding: 24px;\n  border: 2px solid cyan;\n}",
+  "chapters": [
+    {
+      "id": "css-beg-1",
+      "level": "Beginner",
+      "code": "CH 01",
+      "topic": "Box Model",
+      "title": "Box Model, Padding, Border, Margin & border-box",
+      "description": "Control spacing and element sizing predictably across screens.",
+      "explanation": "Every CSS box has content, padding (inside border), border, and margin (outside border). Setting box-sizing: border-box includes padding and border inside width/height so layouts don't unexpectedly overflow.",
+      "syntax": "*, *::before, *::after {\n  box-sizing: border-box;\n}",
+      "example": ".card {\n  box-sizing: border-box;\n  padding: 16px;\n  margin-bottom: 12px;\n  border-radius: 12px;\n}",
+      "useCases": [
+        "Preventing horizontal overflow in full-width inputs and cards",
+        "Creating uniform spacing rhythm across sections"
+      ],
+      "commonMistakes": [
+        "Omitting box-sizing: border-box and wondering why width: 100% + padding overflows",
+        "Collapsing margins unexpectedly when stacking vertical blocks"
+      ],
+      "mentalModel": "With border-box, the outer box size is fixed first—padding and borders carve space inward.",
+      "quiz": [
+        {
+          "q": "Which property includes padding and border inside the declared width?",
+          "options": ["box-sizing: border-box", "display: block", "position: sticky"],
+          "answer": 0
+        },
+        {
+          "q": "Where does 'margin' sit relative to the border?",
+          "options": ["Outside the border", "Inside the text", "Between letters"],
+          "answer": 0
+        },
+        {
+          "q": "Where does 'padding' sit relative to the border?",
+          "options": ["Inside the border", "Outside the page", "In the browser tab"],
+          "answer": 0
+        }
+      ],
+      "practice": "Style a .panel class with 18px padding, 12px border-radius, and box-sizing: border-box."
+    },
+    {
+      "id": "css-int-1",
+      "level": "Intermediate",
+      "code": "CH 02",
+      "topic": "Layout & Responsiveness",
+      "title": "Flexbox, CSS Grid & Media Queries",
+      "description": "Build responsive multi-column workspaces and adaptive toolbars.",
+      "explanation": "Flexbox excels at one-dimensional alignment (rows or columns with gap), while CSS Grid handles two-dimensional layouts. Media queries adapt column counts on smaller viewports.",
+      "syntax": ".grid {\n  display: grid;\n  grid-template-columns: repeat(2, 1fr);\n  gap: 16px;\n}",
+      "example": ".toolbar {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 10px;\n}\n@media (max-width: 768px) {\n  .toolbar { flex-direction: column; }\n}",
+      "useCases": [
+        "Creating split input/output panels on desktop and stacked panels on mobile",
+        "Aligning navigation links, badges, and action buttons cleanly"
+      ],
+      "commonMistakes": [
+        "Using fixed pixel widths on grids instead of fr / auto-fit / minmax()",
+        "Forgetting flex-wrap: wrap on horizontal button rows"
+      ],
+      "mentalModel": "Flexbox lines up items along a single track; CSS Grid lays out rows and columns together.",
+      "quiz": [
+        {
+          "q": "Which layout system is best for simultaneous rows and columns?",
+          "options": ["CSS Grid", "Float-only legacy layout", "Marquee"],
+          "answer": 0
+        },
+        {
+          "q": "Which property adds space between flex or grid items without outer edge confusion?",
+          "options": ["gap", "text-indent", "z-index"],
+          "answer": 0
+        },
+        {
+          "q": "What does a mobile '@media (max-width: 768px)' rule target?",
+          "options": ["Viewports 768px wide or narrower", "Only 4K printers", "Only dark mode"],
+          "answer": 0
+        }
+      ],
+      "practice": "Create a 2-column grid with 16px gap that collapses to 1 column below 800px."
+    },
+    {
+      "id": "css-adv-1",
+      "level": "Advanced",
+      "code": "CH 03",
+      "topic": "Custom Properties & Glass UI",
+      "title": "CSS Variables, Dynamic Themes & Glassmorphism",
+      "description": "Drive entire page themes with custom properties while keeping crisp contrast.",
+      "explanation": "CSS custom properties (--var-name) cascade through elements and can switch dynamically via attributes like data-theme. Combining translucent fills with backdrop-filter creates glass panels.",
+      "syntax": "body[data-theme=\"python\"] {\n  --accent: #3b82f6;\n}",
+      "example": ".glass-card {\n  background: rgba(15, 23, 42, 0.72);\n  backdrop-filter: blur(14px);\n  border: 1px solid rgba(148, 163, 184, 0.25);\n  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);\n}",
+      "useCases": [
+        "Switching multi-language color themes across an entire app instantaneously",
+        "Creating layered dark glass interfaces with smooth hover feedback"
+      ],
+      "commonMistakes": [
+        "Making glass backgrounds too transparent so body text loses contrast",
+        "Animating expensive properties unnecessarily instead of transform/opacity"
+      ],
+      "mentalModel": "CSS custom properties are central control dials—turn one dial and every connected component updates.",
+      "quiz": [
+        {
+          "q": "How do you read a CSS custom property named '--primary'?",
+          "options": ["var(--primary)", "$primary", "env(primary)"],
+          "answer": 0
+        },
+        {
+          "q": "Which property blurs content behind a translucent element?",
+          "options": ["backdrop-filter", "font-variant", "list-style"],
+          "answer": 0
+        },
+        {
+          "q": "Why keep text high-contrast over glass surfaces?",
+          "options": ["Ensures readability across all backgrounds", "Disables JavaScript", "Reduces file size to 0"],
+          "answer": 0
+        }
+      ],
+      "practice": "Define a --theme-accent variable on :root and override it on [data-theme='java']."
+    }
+  ]
+}
